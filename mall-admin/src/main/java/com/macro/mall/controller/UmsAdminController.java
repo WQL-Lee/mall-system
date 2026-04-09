@@ -63,9 +63,11 @@ public class UmsAdminController {
         if (token == null) {
             return CommonResult.validateFailed("用户名或密码错误");
         }
+        System.out.println("[test李稳强]token:"+token);
         Map<String, String> tokenMap = new HashMap<>();
         tokenMap.put("token", token);
         tokenMap.put("tokenHead", tokenHead);
+        tokenMap.put("lwq", "hello docker!");
         return CommonResult.success(tokenMap);
     }
 

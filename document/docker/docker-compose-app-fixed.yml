@@ -1,0 +1,69 @@
+version: '3'
+services:
+  mall-admin:
+    image: mall/mall-admin:1.0-SNAPSHOT
+    container_name: mall-admin
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: prod
+    ports:
+      - "8080:8080"
+    volumes:
+      - /home/lwq/mydata/app/mall-admin/logs:/var/logs
+      - /etc/localtime:/etc/localtime:ro
+    external_links:
+      - mysql:db
+      - redis:redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  mall-portal:
+    image: mall/mall-portal:1.0-SNAPSHOT
+    container_name: mall-portal
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: prod
+    ports:
+      - "8085:8085"
+    volumes:
+      - /home/lwq/mydata/app/mall-portal/logs:/var/logs
+      - /etc/localtime:/etc/localtime:ro
+    external_links:
+      - mysql:db
+      - redis:redis
+      - mongo:mongo
+      - rabbitmq:rabbit
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  mall-search:
+    image: mall/mall-search:1.0-SNAPSHOT
+    container_name: mall-search
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_PROFILES_ACTIVE: prod
+    ports:
+      - "8081:8081"
+    volumes:
+      - /home/lwq/mydata/app/mall-search/logs:/var/logs
+      - /etc/localtime:/etc/localtime:ro
+    external_links:
+      - mysql:db
+      - elasticsearch:es
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
